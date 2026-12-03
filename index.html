@@ -4849,18 +4849,28 @@ window.KP.BILDER={"abenteurer":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB
   var PH = ['Phase 1: beim Erzeugen der Welt (Reset)', 'Phase 2: während des Spiels (Run)', 'Phase 3: Spielende'];
   // Regeln für die Zuordnung zu den Phasen (Antwort: Index der Phase)
   var REGELN = [
-    ['Der Wächter wird in einem zufälligen Feld der obersten Reihe erzeugt.', 0],
+    ['Die Welt ist 19 Felder breit und 19 Felder hoch.', 0],
     ['Der Abenteurer wird in einem zufälligen Feld der untersten Reihe erzeugt.', 0],
+    ['Der Wächter wird in einem zufälligen Feld der obersten Reihe erzeugt.', 0],
     ['Es werden 30 Wände an zufälligen freien Feldern erzeugt, nie in der obersten oder untersten Reihe.', 0],
     ['Es werden 10 Schätze an zufälligen freien Feldern erzeugt, nie in der obersten oder untersten Reihe.', 0],
-    ['Die Welt ist 19 Felder breit und 19 Felder hoch.', 0],
     ['Ein Druck auf eine Pfeiltaste bewegt den Abenteurer ein Feld in diese Richtung, außer dort ist eine Wand oder der Rand der Welt.', 1],
     ['Mit W, A, S und D wird der Wächter ein Feld nach oben, links, unten oder rechts bewegt, außer dort ist eine Wand oder der Rand.', 1],
+    ['Jede Figur geht pro Schritt höchstens ein Feld. Drückt man für eine Figur mehrere Tasten gleichzeitig, zählt nur eine – in der Reihenfolge rechts, links, oben, unten.', 1],
     ['Betritt der Abenteurer ein Feld mit einem Schatz, nimmt er den Schatz an sich und der Schatz verschwindet.', 1],
     ['Der Wächter kann über Schätze laufen, ohne sie mitzunehmen.', 1],
     ['Hat der Abenteurer 8 Schätze genommen, erscheint das Bild „Abenteurer gewinnt“ und das Spiel hält an.', 2],
     ['Erreicht der Wächter das Feld des Abenteurers, verschwindet der Abenteurer, das Bild „Wächter gewinnt“ erscheint und das Spiel hält an.', 2]
   ];
+  // Musterregeln nach Phasen geordnet, mit Zwischenüberschriften
+  function musterregeln() {
+    var out = ['Musterregeln:'];
+    PH.forEach(function (titel, k) {
+      out.push('**' + titel + '**');
+      out.push(X.liste(REGELN.filter(function (r) { return r[1] === k; }).map(function (r) { return r[0]; })));
+    });
+    return out;
+  }
   // präzise (true) oder zu ungenau (false)
   var PRAEZISE = [
     ['Zu Spielbeginn spawnt ein Abenteurer.', false],
@@ -4936,7 +4946,7 @@ window.KP.BILDER={"abenteurer":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB
           'Prüfe jede Regel: Stehen alle Zahlen, Orte und Ausnahmen drin? Steht nirgends ein ungenaues Wort wie „ein paar“, „irgendwann“ oder „spawnt“?'],
         nachher: ['Du brauchst den Regelkatalog in den nächsten Wochen: Am Ende der Reihe testest du dein eigenes Programm Regel für Regel daran.'],
         frage: 'Hast du deinen Regelkatalog mit allen drei Phasen vollständig auf Papier geschrieben und jede Regel auf Genauigkeit geprüft?',
-        loesung: ['Musterregeln:', X.liste(REGELN.map(function (r) { return r[0]; }).concat(['Jede Figur geht pro Schritt höchstens ein Feld. Drückt man mehrere Tasten, zählt nur eine (Reihenfolge: rechts, links, oben, unten).']))]
+        loesung: musterregeln()
       });
       var z1 = E.tasks('z1', 'Zusatz: Sonderfälle aufspüren', function (R) {
         return R.sample([
