@@ -1158,6 +1158,10 @@ code.ic, .cmd { font-family: var(--mono); font-size: 0.92em; background: var(--b
 .gl-leer { color: var(--muted); font-style: italic; background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(0,0,0,0.03) 8px 16px); }
 .gl-task .ot-kicker { margin-bottom: 4px; }
 
+/* Keine Schrift-Ligaturen: JetBrains Mono zeigt sonst != als ≠, >= als ≥, <= als ≤, == als langes Gleichheitszeichen und => als Pfeil.
+   Die Schüler sollen genau die Zeichen sehen, die sie in Java tippen. */
+*, *::before, *::after { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "calt" 0 !important; }
+
 </style>
 </head>
 <body>
